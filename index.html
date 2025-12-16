@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Glass Validator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="glass-container">
+      <h1>Validator</h1>
+      <p class="subtitle">EAN-13 & UPC-A • Propositional Logic</p>
+
+      <div class="input-group">
+        <input
+          type="text"
+          id="barcodeInput"
+          placeholder="Input Barcode"
+          maxlength="13"
+          inputmode="numeric"
+        />
+        <button onclick="validateBarcode()">SCAN</button>
+      </div>
+
+      <div id="result-area">
+        <div class="logic-card">
+          <div>
+            <span class="logic-var">p</span> (Length Check)
+            <span id="type-info" class="detail-text">Checking...</span>
+          </div>
+          <span id="badge-p" class="status-pill">?</span>
+        </div>
+
+        <div class="logic-card">
+          <div><span class="logic-var">q</span> (Numeric Check)</div>
+          <span id="badge-q" class="status-pill">?</span>
+        </div>
+
+        <div class="logic-card">
+          <div>
+            <span class="logic-var">r</span> (Math Check)
+            <span id="calc-detail" class="detail-text">Waiting...</span>
+          </div>
+          <span id="badge-r" class="status-pill">?</span>
+        </div>
+
+        <div id="final-output" class="final-result"></div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
